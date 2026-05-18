@@ -1,0 +1,24 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <App id="app">
+        <pages>
+            <Page id="mainPage">
+                <customHeader>
+                    <OverflowToolbar>
+                        <content>
+                            <ToolbarSpacer/>
+                            <Title text="{i18n>title}"/>
+                            <ToolbarSpacer/>
+                        </content>
+                    </OverflowToolbar>
+                </customHeader>
+
+                <content>
+                    <mvc:XMLView viewName="ui5.crud.ui5crud.view.Overview"/>
+                </content>
+            </Page>
+        </pages>
+    </App>
+
+</mvc:View>

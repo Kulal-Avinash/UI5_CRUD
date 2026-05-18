@@ -1,0 +1,50 @@
+<mvc:View 
+    controllerName="ui5.crud.ui5crud.controller.Overview"
+xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m">
+       <!-- <Table  headerText="Products"
+            items="{
+                path : '/Products' // from odata destination
+            }"
+            growing="true"
+            growingThreshold="5"
+        > -->
+        <Table headerText="Products" items="{json>/results}" growing="true" growingThreshold="5" id="idProduct" >
+            <columns>
+                <Column >
+                    <Text text="Id"/>
+                </Column>
+
+                  <Column >
+                    <Text text="Name"/>
+                </Column>
+
+                 <Column >
+                    <Text text="Price"/>
+                </Column>
+
+                  <Column >
+                    <Text text="Rating"/>
+                </Column>
+
+                <Column >
+                    <Text text=""/>
+                </Column>
+            </columns>
+
+            <items>
+                <ColumnListItem>
+                    <cells>
+                        <Text text="{json>ID}"/>
+                        <Text text="{json>Name}"/>
+                        <Text text="{json>Price}"/>
+                        <Input value="{json>Rating}" editable="false"/>
+                        <HBox >
+                            <Button  icon="sap-icon://edit" text= "Edit" press="onEditPress"></Button>
+                            <Button  icon="sap-icon://delete" type="Reject" text= "Delete" press="onDeletePress"></Button>
+                            <Button  icon="sap-icon://copy" type="Accept" text= "Duplicate" press="onDuplicatePress"></Button>
+                        </HBox>
+                    </cells>
+                </ColumnListItem>
+            </items>
+       </Table>
+</mvc:View>
