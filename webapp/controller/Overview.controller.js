@@ -8,8 +8,8 @@ sap.ui.define([
     "use strict";
     return Controller.extend("ui5.crud.ui5crud.controller.Overview", {
         onInit() {
-            console.log("on-init");
-            this.onReadAll();
+            // console.log("on-init");
+            // this.onReadAll();
         },
 
         onReadAll: function () {
@@ -105,12 +105,13 @@ sap.ui.define([
                 oEvent.getSource().getParent().getParent().getCells()[3].setEditable(false);
 
                 var oInput = oEvent.getSource().getParent().getParent().getCells()[3].getValue();
-                var oId = oEvent.getSource().getBindingContext("json").getProperty("ID");
+                var oId = oEvent.getSource().getBindingContext().getProperty("ID");
                 oModel.update(`/Products(${oId})`, {
                     Rating: oInput
                 }, {
                     success: function (oData) {
-                        that.onReadAll();
+                        // that.onReadAll();
+                        that.getView().byId("idProduct").getModel().refresh();
                     },
                     error: function (oError) {
                         console.error({ oError });
@@ -123,10 +124,11 @@ sap.ui.define([
             var that = this;
             var oModel = this.getOwnerComponent().getModel();
             oModel.setUseBatch(false);
-            var oId = oEvent.getSource().getBindingContext("json").getProperty("ID");
+            var oId = oEvent.getSource().getBindingContext().getProperty("ID");
             oModel.remove(`/Products(${oId})`, {
                 success: function (oData) {
-                    that.onReadAll();
+                    // that.onReadAll();
+                    that.getView().byId("idProduct").getModel().refresh();
                 },
                 error: function (oError) {
                     console.error({ oError });
@@ -137,11 +139,12 @@ sap.ui.define([
             var that = this;
             var oModel = this.getOwnerComponent().getModel();
             oModel.setUseBatch(false);
-            var oDuplicateData = oEvent.getSource().getBindingContext("json").getObject();
+            var oDuplicateData = oEvent.getSource().getBindingContext().getObject();
             oDuplicateData.ID = oDuplicateData.ID + 100;
             oModel.create("/Products", oDuplicateData, {
                 success: function (oData) {
-                    that.onReadAll();
+                    // that.onReadAll();
+                    that.getView().byId("idProduct").getModel().refresh();
                 },
                 error: function (oError) {
                     console.error({ oError });
